@@ -84,13 +84,15 @@
           Leave a ~88px desktop-icon column on the left so the Projects folder
           is never buried under the IDE (caught in browser QA on first layout).
         */
-        const iconRail = 96;
+        const compact = rect.width < 500;
+        const iconRail = compact ? 14 : 88;
         windows.forEach((win) => {
             const id = win.getAttribute('data-window-id');
             if (id === 'ide') {
-                setWindowBox(win, iconRail, rect.height * 0.14, rect.width * 0.31, rect.height * 0.70);
+                setWindowBox(win, iconRail, rect.height * 0.16, rect.width * 0.4, rect.height * 0.69);
             } else if (id === 'doc') {
-                setWindowBox(win, iconRail + rect.width * 0.33, rect.height * 0.14, rect.width * 0.50, rect.height * 0.70);
+                const width = rect.width * (compact ? 0.71 : 0.52);
+                setWindowBox(win, rect.width - width - 14, rect.height * 0.13, width, rect.height * 0.78);
             } else if (id === 'folder') {
                 setWindowBox(win, rect.width * 0.28, rect.height * 0.22, Math.min(340, rect.width * 0.42), Math.min(260, rect.height * 0.45));
             }
@@ -112,6 +114,7 @@
         let leftClipPct = ((handleX - pageRect.left) / pageRect.width) * 100;
         leftClipPct = Math.max(0, Math.min(100, leftClipPct));
         dimVeil.style.clipPath = 'inset(0 0 0 ' + leftClipPct + '%)';
+        dimHandle.setAttribute('aria-valuenow', String(Math.round(100 - leftClipPct)));
     }
 
     function syncDimFromHandle() {
@@ -123,6 +126,19 @@
 
     function wireDimHandle() {
         if (!dimHandle) return;
+        dimHandle.addEventListener('keydown', event => {
+            const current = Number(dimHandle.getAttribute('aria-valuenow'));
+            const values = {
+                ArrowLeft: current + 5, ArrowUp: current + 5,
+                ArrowRight: current - 5, ArrowDown: current - 5,
+                Home: 0, End: 100
+            };
+            if (!(event.key in values)) return;
+            event.preventDefault();
+            const next = Math.min(100, Math.max(0, values[event.key]));
+            const page = brightPage.getBoundingClientRect();
+            applyDimFromClientX(page.right - page.width * next / 100);
+        });
         dimHandle.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -590,9 +606,16 @@
     }
 
     function wireTypingPause() {
+        const pause = document.getElementById('pausePreview');
+        const setPaused = value => {
+            cyclePaused = value;
+            pause.textContent = value ? 'Play preview' : 'Pause preview';
+        };
+        setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        pause.addEventListener('click', () => setPaused(!cyclePaused));
         desktop.querySelectorAll('[contenteditable="true"]').forEach((el) => {
-            el.addEventListener('focus', () => { cyclePaused = true; });
-            el.addEventListener('input', () => { cyclePaused = true; });
+            el.addEventListener('focus', () => setPaused(true));
+            el.addEventListener('input', () => setPaused(true));
         });
     }
 
@@ -615,8 +638,8 @@
     initWindowGeometry();
     bringToFront(windows.find((w) => w.getAttribute('data-window-id') === 'doc') || windows[0]);
     requestAnimationFrame(() => {
-        const rect = desktopRect();
-        applyDimFromClientX(rect.left + rect.width * 0.58);
+        const page = brightPage.getBoundingClientRect();
+        applyDimFromClientX(page.left + page.width / 2);
         startAppCycle();
     });
     window.addEventListener('resize', () => {

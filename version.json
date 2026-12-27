@@ -1,8 +1,8 @@
 {
-  "version": "1.0.8",
-  "build": 16,
-  "downloadURL": "https://superdimmer.com/releases/SuperDimmer-v1.0.8.dmg",
-  "releaseNotesURL": "https://superdimmer.com/release-notes/v1.0.8.html",
+  "version": "1.0.9",
+  "build": 17,
+  "downloadURL": "https://superdimmer.com/releases/SuperDimmer-v1.0.9.dmg",
+  "releaseNotesURL": "https://superdimmer.com/release-notes/v1.0.9.html",
   "minSystemVersion": "14.0",
-  "releaseDate": "2026-04-22"
+  "releaseDate": "2026-12-27"
 }
