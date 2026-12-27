@@ -3,430 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing - SuperDimmer</title>
-        <meta property="og:type" content="website">
-    <meta property="og:site_name" content="SuperDimmer">
-    <meta property="og:title" content="SuperDimmer - Intelligent Screen Dimming for macOS">
-    <meta property="og:description" content="SuperDimmer intelligently detects and dims bright areas on your screen.">
-    <meta property="og:image" content="https://superdimmer.com/assets/promo/og-superdimmer-share-card.png?v=20260725anyapp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://superdimmer.com/assets/promo/og-superdimmer-share-card.png?v=20260725anyapp">
-    <meta name="description" content="Choose the right plan for SuperDimmer - Free tier available, Pro license unlocks intelligent features">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0a0908;
-            --bg-secondary: #151311;
-            --bg-card: #1a1816;
-            --text-primary: #f5f2eb;
-            --text-secondary: #a39e94;
-            --text-muted: #6b665c;
-            --accent-warm: #e8a838;
-            --accent-orange: #d4762c;
-            --gradient-warm: linear-gradient(135deg, #e8a838 0%, #d4762c 50%, #c45c3a 100%);
-            --font-display: 'Playfair Display', Georgia, serif;
-            --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --border-subtle: 1px solid rgba(245, 242, 235, 0.06);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: var(--font-body);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-        }
-        nav {
-            padding: 1.5rem 0;
-            border-bottom: var(--border-subtle);
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-primary);
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--gradient-warm);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo-icon svg {
-            width: 20px;
-            height: 20px;
-            fill: var(--bg-primary);
-        }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover {
-            color: var(--accent-warm);
-        }
-        .nav-cta {
-            background: var(--gradient-warm);
-            color: var(--bg-primary);
-            padding: 0.5rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        .pricing-header {
-            text-align: center;
-            padding: 4rem 0 3rem;
-        }
-        .pricing-header h1 {
-            font-family: var(--font-display);
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: var(--gradient-warm);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .pricing-header p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            max-width: 900px;
-            margin: 0 auto 4rem;
-        }
-        .pricing-card {
-            background: var(--bg-card);
-            padding: 2.5rem;
-            border-radius: 24px;
-            border: var(--border-subtle);
-            position: relative;
-        }
-        .pricing-card.featured {
-            border-color: var(--accent-warm);
-            box-shadow: 0 0 60px rgba(232, 168, 56, 0.15);
-        }
-        .pricing-card.featured::before {
-            content: 'Most Popular';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--gradient-warm);
-            color: var(--bg-primary);
-            padding: 6px 20px;
-            border-radius: 100px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .pricing-header-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .price {
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-            margin-bottom: 1rem;
-        }
-        .price .amount {
-            font-family: var(--font-display);
-            font-size: 3.5rem;
-            font-weight: 600;
-        }
-        .price .period {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-        .pricing-features {
-            list-style: none;
-            margin: 2rem 0;
-        }
-        .pricing-features li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: var(--border-subtle);
-        }
-        .pricing-features li:last-child {
-            border-bottom: none;
-        }
-        .pricing-features li svg {
-            width: 20px;
-            height: 20px;
-            stroke: var(--accent-warm);
-            stroke-width: 2;
-            fill: none;
-        }
-        .pricing-features li.disabled svg {
-            stroke: var(--text-muted);
-        }
-        .btn-primary, .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            width: 100%;
-            justify-content: center;
-        }
-        .btn-primary {
-            background: var(--gradient-warm);
-            color: var(--bg-primary);
-        }
-        .btn-secondary {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            border: var(--border-subtle);
-        }
-        .btn-primary:hover, .btn-secondary:hover {
-            transform: translateY(-2px);
-        }
-        footer {
-            background: var(--bg-secondary);
-            padding: 3rem 0 1.5rem;
-            border-top: var(--border-subtle);
-            margin-top: 4rem;
-        }
-        .footer-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-        .footer-links h4 {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-        .footer-links ul {
-            list-style: none;
-        }
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-        }
-        .footer-links a:hover {
-            color: var(--accent-warm);
-        }
-        .footer-bottom {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-    </style>
+    <title>SuperDimmer for Mac pricing | Free features and Pro trial</title>
+    <meta name="description" content="Compare free full-screen dimming with SuperDimmer Pro for Mac. See how to find your license status and try window and zone dimming for seven days.">
+    <link rel="canonical" href="https://superdimmer.com/pricing">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-    <nav>
-        <div class="container">
-            <div class="nav-content">
-                <a href="/" class="logo">
-                    <div class="logo-icon">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    </div>
-                    SuperDimmer
-                </a>
-                <div class="nav-links">
-                    <a href="/#features">Features</a>
-                    <a href="/#how-it-works">How It Works</a>
-                    <a href="/pricing.html">Pricing</a>
-                    <a href="/#download" class="nav-cta">Download</a>
-                </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="/"><img width="34" height="34" src="/assets/logo-icon.png" alt="">SuperDimmer</a>
+            <div class="links">
+                <a href="/#capabilities">Dimming</a>
+                <a href="/#features">Features</a>
+                <a href="/#how-it-works">Setup</a>
+                <a href="/#guides">Guides</a>
+                <a href="/screen-recording-permission">Help</a>
             </div>
-        </div>
-    </nav>
-
-    <section class="pricing-header">
-        <div class="container">
-            <h1>Simple, Transparent Pricing</h1>
-            <p>Start free, upgrade when you need advanced features. One-time payment, lifetime license.</p>
-        </div>
-    </section>
-
-    <section class="pricing">
-        <div class="container">
-            <!-- Early Access Banner -->
-            <div style="background: linear-gradient(135deg, rgba(232, 168, 56, 0.15) 0%, rgba(212, 118, 44, 0.1) 100%); border: 2px solid var(--accent-warm); border-radius: 16px; padding: 28px 36px; margin-bottom: 48px; max-width: 900px; margin-left: auto; margin-right: auto; text-align: center;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px;">
-                    <span style="font-size: 2rem;">🎉</span>
-                    <span style="font-size: 1.6rem; font-weight: 700; color: var(--accent-warm); font-family: var(--font-display);">Early Access — Everything FREE!</span>
-                </div>
-                <p style="color: var(--text-secondary); font-size: 1.1rem; margin: 0 0 16px 0;">All Pro features are <strong style="color: var(--text-primary);">completely free</strong> during our early access period.</p>
-                <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">No license required. No payment needed. Download and enjoy the full SuperDimmer experience!</p>
-            </div>
-            
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-header-card">
-                        <h3>Free Tier</h3>
-                        <div class="price">
-                            <span class="amount">$0</span>
-                            <span class="period">forever</span>
-                        </div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-style: italic;">Basic features after early access ends</p>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Full-screen dimming
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Color temperature filter
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Menu bar controls
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Multi-display support
-                        </li>
-                        <li class="disabled">
-                            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                            Intelligent detection
-                        </li>
-                        <li class="disabled">
-                            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                            Per-region dimming
-                        </li>
-                    </ul>
-                    <a href="releases/SuperDimmer-v1.0.9.dmg" class="btn-secondary">Download Free</a>
-                </div>
-
-                <div class="pricing-card featured">
-                    <div class="pricing-header-card">
-                        <h3>Pro</h3>
-                        <div class="price">
-                            <span class="amount" style="text-decoration: line-through; color: var(--text-muted); font-size: 2rem;">$12</span>
-                            <span class="amount" style="color: var(--accent-warm); margin-left: 12px;">FREE</span>
-                        </div>
-                        <p style="color: var(--accent-warm); font-size: 0.9rem; font-weight: 600; margin-top: 8px;">✨ Free during Early Access!</p>
-                    </div>
-                    <ul class="pricing-features">
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Everything in Free
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Intelligent detection
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Per-region dimming
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Active/inactive window rules
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Schedule automation
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            Priority support
-                        </li>
-                    </ul>
-                    <a href="releases/SuperDimmer-v1.0.9.dmg" class="btn-primary">Download Now — It's Free!</a>
-                </div>
-            </div>
-            
-            <!-- FAQ about Early Access -->
-            <div style="max-width: 700px; margin: 60px auto 0; text-align: center;">
-                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px; color: var(--text-primary);">Frequently Asked Questions</h3>
-                
-                <div style="text-align: left; background: var(--bg-card); border-radius: 16px; padding: 24px; margin-bottom: 16px; border: var(--border-subtle);">
-                    <h4 style="color: var(--accent-warm); font-size: 1rem; margin-bottom: 8px;">How long is the early access period?</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">We haven't set an end date yet. Enjoy all features free while we continue improving SuperDimmer!</p>
-                </div>
-                
-                <div style="text-align: left; background: var(--bg-card); border-radius: 16px; padding: 24px; margin-bottom: 16px; border: var(--border-subtle);">
-                    <h4 style="color: var(--accent-warm); font-size: 1rem; margin-bottom: 8px;">Will I have to pay later?</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">When we launch the Pro tier, basic features will remain free forever. Pro features will require a one-time $12 license.</p>
-                </div>
-                
-                <div style="text-align: left; background: var(--bg-card); border-radius: 16px; padding: 24px; border: var(--border-subtle);">
-                    <h4 style="color: var(--accent-warm); font-size: 1rem; margin-bottom: 8px;">Do I need to sign up or register?</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0;">Nope! Just download the DMG, install, and start using SuperDimmer. No account required.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="/" class="logo">
-                        <div class="logo-icon">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                        </div>
-                        SuperDimmer
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <h4>Product</h4>
-                    <ul>
-                        <li><a href="/#features">Features</a></li>
-                        <li><a href="/pricing.html">Pricing</a></li>
-                        <li><a href="/#download">Download</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="mailto:support@superdimmer.com">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="/privacy.html">Privacy Policy</a></li>
-                        <li><a href="/terms.html">Terms of Service</a></li>
-                        <li><a href="/refund.html">Refund Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 SuperDimmer. All rights reserved.</p>
-            </div>
-        </div>
+            <a class="button" href="/#download">Download</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="wrap guide">
+            <h1>Free or Pro?</h1>
+            <p class="lead">Start with free full-screen dimming. If the problem is a bright document beside a dark window, try Pro for seven days.</p>
+            <div class="actions"><a class="button" href="/releases/SuperDimmer-v1.0.10.dmg">Download for Mac</a><span>macOS 14 or later</span></div>
+            <h2>Free · $0</h2>
+            <p>Dim the whole desktop across connected displays, adjust the level from the menu bar and launch at login. Manual dimming works without Screen Recording access.</p>
+            <h2>Pro · $12 one time</h2>
+            <p>Pro adds Window and Zone Level dimming, separate rules for active and inactive windows, app exclusions, color temperature, Super Spaces and automatic hiding of inactive apps.</p>
+            <p><a href="/mac-dimming-modes">Compare all three dimming modes</a></p>
+            <aside><strong>Looking for checkout?</strong>
+                <p>The app lists the Pro price above. This page doesn’t take payments. If you arrived here from Buy Pro, no order was placed here.</p>
+            </aside>
+            <h2>How to check your access</h2>
+            <ol>
+                <li>Open SuperDimmer from the menu bar and choose <strong>Preferences → License</strong>.</li>
+                <li>Check your current status. If eligible, choose <strong>Start 7-Day Free Trial</strong>. If you already have a license, enter your key in the License tab.</li>
+                <li>For intelligent dimming, also allow <a href="/screen-recording-permission">Screen Recording</a>. That permission is separate from your license.</li>
+            </ol>
+            <p>When a trial expires, free dimming remains available.</p>
+        </section>
+    </main>
+    <footer class="wrap">
+        <a class="brand" href="/"><img width="28" height="28" src="/assets/logo-icon.png" alt="">SuperDimmer</a>
+        <nav aria-label="Resources">
+            <a href="/blog">Guides</a>
+            <a href="/screen-recording-permission">Screen Recording help</a>
+            <a href="mailto:hello@superdimmer.com">Contact</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/refund">Refunds</a>
+        </nav>
     </footer>
 </body>
 </html>

@@ -1,0 +1,319 @@
+/* Shared layout for the setup guides. */
+.site-header .links [aria-current] { color: var(--accent); }
+.guide-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: 6%;
+    align-items: center;
+    padding-block: clamp(48px, 6vw, 88px);
+}
+.guide-intro h1 { font-size: clamp(2.6rem, 4.35vw, 4.45rem); }
+.guide-intro .lead {
+    max-width: 49ch;
+    margin-top: 24px;
+    font-size: clamp(1.08rem, 1.45vw, 1.25rem);
+}
+.guide-intro .text-link { margin-top: 24px; }
+.guide-intro .text-link span { margin-left: 5px; }
+.guide-intro strong, .guide-content strong { color: var(--text-primary); }
+
+.guide-body {
+    border-top: var(--border-subtle);
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 2.4fr);
+    gap: 8%;
+    padding-block: clamp(40px, 5vw, 72px);
+}
+.guide-toc {
+    display: grid;
+    gap: 16px;
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    color: var(--text-muted);
+}
+.guide-toc a:hover { text-decoration: underline; }
+.guide-toc strong { color: var(--text-primary); }
+.guide-content { max-width: 68ch; }
+.guide-content h2 { font-size: clamp(1.9rem, 2.7vw, 2.65rem); }
+.guide-content h3 { margin-top: 26px; font-size: 1.18rem; }
+.guide-content section + section { margin-top: 44px; }
+.guide-content a { color: var(--accent); }
+.guide-content aside {
+    border-left: 2px solid var(--accent);
+    padding-left: 22px;
+    margin-top: 28px;
+}
+.guide-content aside h3 { margin-top: 0; }
+.guide-content li { margin-top: 14px; }
+.guide-related {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4%;
+    border-top: var(--border-subtle);
+    padding-block: 40px;
+}
+.guide-related a { font-size: 1.06rem; color: var(--accent); }
+.guide-related a:hover { text-decoration: underline; }
+.guide-related span { margin-left: 4px; }
+.guide-footer { border-top: var(--border-subtle); }
+
+/* Native radio groups support keyboard navigation without JavaScript. */
+.example {
+    margin: 0;
+    min-width: 0;
+    position: relative;
+    border: var(--border-subtle);
+    border-radius: 18px;
+    padding: clamp(18px, 3vw, 36px);
+    background: radial-gradient(ellipse at 50% 28%, #3b3738, #191d26 74%);
+    box-shadow: var(--shadow-card);
+}
+.example legend, .example input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.example label {
+    text-align: center;
+    padding: 10px 8px;
+    color: var(--text-muted);
+    font: 600 .94rem/1.35 var(--font-body);
+    cursor: pointer;
+    border-radius: 7px;
+}
+.example input:focus + label { outline: 3px solid var(--accent); outline-offset: 4px; }
+.example label:hover { color: var(--text-primary); }
+.example input:checked + label { color: #251b10; background: var(--accent); }
+.example .switches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    background: #101318;
+    border: var(--border-subtle);
+    border-radius: 12px;
+}
+.example .note { font-size: .94rem; text-align: center; margin-top: 16px; min-height: 1.6em; }
+.example .note span { display: none; }
+.example:has(#before:checked) .note .before,
+.example:has(#full:checked) .note .full,
+.example:has(#window:checked) .note .window,
+.example:has(#zone:checked) .note .zone { display: block; }
+.example .screen, .example .document, .example .reader {
+    transition: filter .28s var(--transition-smooth);
+}
+.example:has(#full:checked) .screen,
+.example:has(#window:checked) .reader,
+.example:has(#zone:checked) .document { filter: brightness(.56); }
+
+/* A laptop and an external monitor with one shared level. */
+.desk {
+    display: flex;
+    position: relative;
+    gap: 5%;
+    align-items: end;
+    padding: 3% 1% 24px;
+}
+.desk::after {
+    content: "";
+    position: absolute;
+    bottom: 19px;
+    width: 98%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #626168, transparent);
+}
+.monitor { width: 57%; position: relative; }
+.laptop { width: 38%; }
+.desk .screen {
+    position: relative;
+    border-radius: 5px;
+    aspect-ratio: 16/10;
+    background: linear-gradient(145deg, #342f51, #836b83 48%, #cf8e62);
+    box-shadow: 0 0 0 4px #090b11, 0 0 0 5px #666578, 0 12px 32px #090b1180;
+}
+.monitor .screen { aspect-ratio: 16/9; }
+.desk .screen::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 93%;
+    background: #181a2180;
+}
+.monitor::after {
+    display: block;
+    content: "";
+    width: 12%;
+    height: 38px;
+    margin: 4px auto 0;
+    background: linear-gradient(#32343e, #646474);
+}
+.monitor::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 30%;
+    height: 5px;
+    left: 35%;
+    background: #999aa8;
+    border-radius: 3px;
+}
+.laptop .screen::after {
+    content: "";
+    position: absolute;
+    background: #0c0e16;
+    inset: 0 38% 92%;
+    border-radius: 0 0 4px 4px;
+}
+.laptop::after {
+    display: block;
+    content: "";
+    width: 100%;
+    margin-top: 4px;
+    height: 6px;
+    background: linear-gradient(#c1c2d0, #66687a);
+    border-radius: 0 0 10px 10px;
+}
+.paper {
+    position: absolute;
+    inset: 17% 8% 10%;
+    background: #fcf9f3;
+    border-radius: 4px;
+    box-shadow: 0 5px 12px #0c0c1936;
+}
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 14% 8% 13%;
+    background: linear-gradient(#7d7b86 0 0) left top / 48% 10% no-repeat,
+                repeating-linear-gradient(#ccc9c6 0 5%, transparent 5% 18%) left bottom / 100% 65% no-repeat;
+}
+.monitor .paper { inset: 15% 10% 12% 31%; }
+.monitor .paper::after {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 -28%;
+    background: #282b39;
+    border-radius: 4px 0 0 4px;
+}
+
+/* A bright page inside a dark reader beside a second window. */
+.workspace {
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1.75;
+    border-radius: 9px;
+    background: linear-gradient(146deg, #514976, #815774 56%, #d29268);
+    box-shadow: 0 12px 30px #0709104d;
+    margin-bottom: 22px;
+}
+.reader, .editor {
+    position: absolute;
+    border-radius: 8px;
+    background: #232633;
+    box-shadow: 0 8px 20px #080b194f;
+    overflow: hidden;
+}
+.reader { inset: 8%; }
+.editor { inset: 22% 4% 16% 67%; }
+.editor::after {
+    content: "";
+    position: absolute;
+    inset: 29% 10% 10%;
+    background: repeating-linear-gradient(transparent 0 12%, #98b9d4 12% 16%) left 0 / 85% 100% no-repeat;
+}
+.window-bar {
+    background: #383d4a;
+    height: 14%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eef0f7;
+    font-size: clamp(.62rem, 1vw, .85rem);
+    font-weight: 600;
+}
+.window-bar::before {
+    content: "";
+    position: absolute;
+    left: 4%;
+    width: 2.3%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e98379;
+    box-shadow: .9em 0 #ecc368, 1.8em 0 #70c28e;
+}
+.editor .window-bar::before { width: 6%; }
+.reader .sidebar {
+    position: absolute;
+    inset: 22% 78% 8% 4%;
+    background: linear-gradient(#62697b 0 0) center top / 100% 36% no-repeat,
+                linear-gradient(#484e62 0 0) center 65% / 100% 36% no-repeat;
+}
+.reader .document {
+    position: absolute;
+    inset: 14% 0 0 26%;
+    background: #fbf8f1;
+    color: #282634;
+    padding: 6%;
+    font: 400 clamp(1.12rem, 2.2vw, 1.9rem)/1.12 var(--font-display);
+}
+.document::after {
+    content: "";
+    position: absolute;
+    inset: 53% 8% 10%;
+    background: repeating-linear-gradient(#aaa8ab 0 7%, transparent 7% 23%);
+}
+.modes-example .reader { right: 37%; left: 4%; }
+.modes-example .document { font-size: clamp(.94rem, 1.6vw, 1.45rem); }
+.modes-example .switches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.modes-example label { padding-inline: 4px; font-size: .88rem; }
+
+/* Status labels displayed by SuperDimmer. */
+.access-states {
+    border-block: var(--border-subtle);
+    margin: 0;
+}
+.access-states div { padding-block: 22px; }
+.access-states div + div { border-top: var(--border-subtle); }
+.access-states dt { display: flex; align-items: center; margin: 0; font-size: 1.16rem; gap: 12px; }
+.access-states dt::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+}
+.access-states div:last-child dt::before { background: #8ce2ad; }
+.access-states dd { padding-left: 24px; margin-top: 6px; }
+.access-states a { color: var(--accent); }
+
+@media (max-width: 900px) {
+    .guide-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .guide-intro .lead { max-width: 64ch; }
+    .example, .access-states { width: min(100%, 580px); }
+    .guide-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .guide-toc { position: static; display: flex; flex-wrap: wrap; gap: 12px 24px; }
+    .guide-toc strong { width: 100%; }
+    .guide-toc a { color: var(--accent); text-decoration: underline; }
+    .guide-content { max-width: 72ch; }
+    .reader .document { font-size: clamp(1.1rem, 4.5vw, 1.9rem); }
+    .modes-example .document { font-size: clamp(.94rem, 3.5vw, 1.45rem); }
+}
+@media (max-width: 600px) {
+    .guide-intro { padding-block: 34px 38px; gap: 28px; }
+    .guide-intro h1 { font-size: clamp(2.25rem, 8.6vw, 2.8rem); }
+    .guide-intro .lead { margin-top: 16px; }
+    .guide-toc { gap: 12px 20px; }
+    .guide-related { grid-template-columns: 1fr; gap: 20px; }
+    .example { padding: 18px 14px; }
+    .example .note { font-size: .89rem; min-height: 3.2em; }
+    .modes-example .switches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .monitor::after { height: 22px; }
+    .workspace { margin-bottom: 16px; }
+    .window-bar::before { box-shadow: .7em 0 #ecc368, 1.4em 0 #70c28e; }
+}

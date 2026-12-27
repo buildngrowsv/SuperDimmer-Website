@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to dim an external monitor on a Mac | SuperDimmer</title>
+    <meta name="description" content="Lower the brightness of an external monitor on your Mac, even without a brightness slider. See how SuperDimmer handles a MacBook and a second screen.">
+    <link rel="canonical" href="https://superdimmer.com/dim-external-monitor-mac">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SuperDimmer">
+    <meta property="og:url" content="https://superdimmer.com/dim-external-monitor-mac">
+    <meta property="og:title" content="How to dim an external monitor on a Mac | SuperDimmer">
+    <meta property="og:description" content="Lower the brightness of an external monitor on your Mac, even without a brightness slider. See how SuperDimmer handles a MacBook and a second screen.">
+    <meta property="og:image" content="https://superdimmer.com/assets/promo/og-superdimmer-share-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/guides.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to dim an external monitor on a Mac | SuperDimmer","description":"Lower the brightness of an external monitor on your Mac, even without a brightness slider. See how SuperDimmer handles a MacBook and a second screen.","url":"https://superdimmer.com/dim-external-monitor-mac","author":{"@type":"Organization","name":"SuperDimmer","url":"https://superdimmer.com/"}}</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap" aria-label="Main">
+            <a class="brand" href="/"><img width="34" height="34" src="/assets/logo-icon.png" alt="">SuperDimmer</a>
+            <div class="links">
+                <a href="/mac-dimming-modes">Dimming modes</a>
+                <a href="/screen-recording-permission">Screen Recording</a>
+                <a href="/blog">Guides</a>
+            </div>
+            <a class="button" href="/#download">Download</a>
+        </nav>
+    </header>
+    <main class="wrap" id="main">
+        <header class="guide-intro">
+            <div>
+                <h1>How to dim an external monitor on a Mac</h1>
+                <p class="lead">If your brightness keys only affect your MacBook, check the external monitor’s own controls first. For a darker view across both screens, try SuperDimmer’s <strong>Full Screen</strong> mode.</p>
+                <a class="text-link" href="#one-monitor">Adjust just one monitor <span aria-hidden="true">↓</span></a>
+            </div>
+            <fieldset class="example">
+                <legend>Compare a MacBook and external monitor before and after dimming</legend>
+                <div class="desk" aria-hidden="true">
+                    <div class="laptop"><div class="screen"><div class="paper"></div></div></div>
+                    <div class="monitor"><div class="screen"><div class="paper"></div></div></div>
+                </div>
+                <div class="switches">
+                    <input type="radio" name="example" id="before" checked>
+                    <label for="before">Before</label>
+                    <input type="radio" name="example" id="full">
+                    <label for="full">Full Screen</label>
+                </div>
+                <p class="note" aria-live="polite">
+                    <span class="before">Both displays show a bright page.</span>
+                    <span class="full">Both screens use the same dim level.</span>
+                </p>
+            </fieldset>
+        </header>
+        <div class="guide-body">
+            <nav class="guide-toc" aria-label="On this page">
+                <strong>On this page</strong>
+                <a href="#one-monitor">Adjust just one monitor</a>
+                <a href="#both-displays">Dim both displays together</a>
+                <a href="#troubleshooting">If the second screen stays bright</a>
+            </nav>
+            <article class="guide-content">
+                <section id="one-monitor">
+                    <h2>Adjust just one monitor</h2>
+                    <p>Open <strong>System Settings → Displays</strong> and select the external monitor. If you see a <strong>Brightness</strong> slider, move it to the left. If the slider is missing, look for a button or joystick on the monitor itself and open its picture settings. <a href="https://support.apple.com/guide/mac-help/mh40768/mac">Apple’s guide to Displays settings</a></p>
+                    <p>For example, if your MacBook looks fine but your monitor is too bright, lower the monitor’s own brightness first. You can then use SuperDimmer for a smaller adjustment across both screens.</p>
+                </section>
+                <section id="both-displays">
+                    <h2>Dim both displays together</h2>
+                    <ol>
+                        <li>Connect the monitor and open SuperDimmer from <strong>Applications</strong>.</li>
+                        <li>Click the SuperDimmer icon in the menu bar. Turn on <strong>Super Dimming</strong> and turn off <strong>Auto</strong>.</li>
+                        <li>Open <strong>Preferences → SuperDimmer</strong> and select <strong>Full Screen</strong> under <strong>Dimming Mode</strong>.</li>
+                        <li>Move the menu bar slider to the right for a darker view. The percentage shows how much dimming you’re applying.</li>
+                    </ol>
+                    <aside>
+                        <h3>One slider for all displays</h3>
+                        <p>Full Screen places a dark overlay over each connected display. The app uses one shared dim level and leaves the monitor’s backlight setting alone. Manual dimming works without Screen Recording.</p>
+                    </aside>
+                </section>
+                <section id="troubleshooting">
+                    <h2>If the second screen stays bright</h2>
+                    <p>Check that macOS lists both displays in <strong>System Settings → Displays</strong>. A monitor you connect while Full Screen dimming is active should pick up the current dim level. If the menu says <strong>Dimming paused until</strong>, choose <strong>Resume</strong>. Otherwise, check that <strong>Super Dimming</strong> is on and the slider is above zero.</p>
+                    <h3>Why does the dim level change on both screens?</h3>
+                    <p>With <strong>Auto</strong> enabled, SuperDimmer samples the main display to adjust the shared dim level. Turn off Auto for a steady level while you work across both screens.</p>
+                    <h3>What if only one window is too bright?</h3>
+                    <p>Try <a href="/mac-dimming-modes#window-level">Window Level</a> for a bright browser next to a dark editor. This mode uses <a href="/screen-recording-permission">Screen Recording</a> to measure window brightness.</p>
+                </section>
+            </article>
+        </div>
+        <nav class="guide-related" aria-label="Related guides">
+            <a href="/mac-screen-too-bright">Dim a Mac below minimum brightness <span aria-hidden="true">→</span></a>
+            <a href="/mac-dimming-modes">Compare Mac dimming modes <span aria-hidden="true">→</span></a>
+            <a href="/screen-recording-permission">Fix Screen Recording access <span aria-hidden="true">→</span></a>
+        </nav>
+    </main>
+    <footer class="wrap guide-footer">
+        <a class="brand" href="/">SuperDimmer</a>
+        <nav aria-label="Resources">
+            <a href="/#download">Download for Mac</a>
+            <a href="/blog">Guides</a>
+            <a href="/privacy">Privacy</a>
+            <a href="mailto:hello@superdimmer.com">Support</a>
+        </nav>
+    </footer>
+</body>
+</html>

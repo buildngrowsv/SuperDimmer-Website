@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SuperDimmer Screen Recording access on Mac</title>
-    <meta name="description" content="Resolve Screen Recording prompts on macOS, confirm which copy of SuperDimmer has access and switch to manual dimming while you troubleshoot.">
-    <link rel="canonical" href="https://superdimmer.com/screen-recording-permission.html">
+    <title>SuperDimmer still asks for Screen Recording on Mac</title>
+    <meta name="description" content="Check SuperDimmer’s Screen Recording access in macOS, identify the installed copy, and use manual dimming while you troubleshoot.">
+    <link rel="canonical" href="https://superdimmer.com/screen-recording-permission">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="SuperDimmer">
-    <meta property="og:url" content="https://superdimmer.com/screen-recording-permission.html">
-    <meta property="og:title" content="SuperDimmer Screen Recording access on Mac">
-    <meta property="og:description" content="Resolve Screen Recording prompts on macOS, confirm which copy of SuperDimmer has access and switch to manual dimming while you troubleshoot.">
+    <meta property="og:url" content="https://superdimmer.com/screen-recording-permission">
+    <meta property="og:title" content="SuperDimmer still asks for Screen Recording on Mac">
+    <meta property="og:description" content="Check SuperDimmer’s Screen Recording access in macOS, identify the installed copy, and use manual dimming while you troubleshoot.">
     <meta property="og:image" content="https://superdimmer.com/assets/promo/og-superdimmer-share-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/site.css">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SuperDimmer Screen Recording access on Mac","description":"Resolve Screen Recording prompts on macOS, confirm which copy of SuperDimmer has access and switch to manual dimming while you troubleshoot.","url":"https://superdimmer.com/screen-recording-permission.html","author":{"@type":"Organization","name":"SuperDimmer","url":"https://superdimmer.com/"}}</script>
+    <link rel="stylesheet" href="/assets/guides.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SuperDimmer still asks for Screen Recording on Mac","description":"Check SuperDimmer’s Screen Recording access in macOS, identify the installed copy, and use manual dimming while you troubleshoot.","url":"https://superdimmer.com/screen-recording-permission","author":{"@type":"Organization","name":"SuperDimmer","url":"https://superdimmer.com/"}}</script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,39 +25,76 @@
         <nav class="wrap" aria-label="Main">
             <a class="brand" href="/"><img width="34" height="34" src="/assets/logo-icon.png" alt="">SuperDimmer</a>
             <div class="links">
-                <a href="/mac-dimming-modes.html">Dimming modes</a>
-                <a href="/screen-recording-permission.html">Screen Recording</a>
-                <a href="/blog.html">Guides</a>
+                <a href="/mac-dimming-modes">Dimming modes</a>
+                <a href="/screen-recording-permission" aria-current="page">Screen Recording</a>
+                <a href="/blog">Guides</a>
             </div>
             <a class="button" href="/#download">Download</a>
         </nav>
     </header>
-    <main class="wrap guide" id="main">
-        <h1>SuperDimmer still asks for Screen Recording</h1>
-        <p class="lead">If you already allowed access, check the installed app in System Settings, then quit and reopen SuperDimmer.</p>
-        <h2>Check the installed copy</h2>
-        <ol>
-            <li>Open <strong>System Settings → Privacy &amp; Security</strong>. Choose <strong>Screen &amp; System Audio Recording</strong> or <strong>Screen Recording</strong>, depending on your macOS version.</li>
-            <li>Find SuperDimmer and turn on access. If it is missing, use the add button to select the app from Applications.</li>
-            <li>If you recently updated or moved the app, check that the entry corresponds to the copy you launch. Open it from Applications, rather than the mounted installer.</li>
-            <li>If macOS asks to quit and reopen, follow that prompt. Otherwise quit SuperDimmer from its menu bar menu, then open it again from Applications.</li>
-        </ol>
-        <p>See <a href="https://support.apple.com/guide/mac-help/mchld6aa7d23/mac">Apple’s guide to screen recording access</a> for the system settings.</p>
-        <h2>Keep dimming while you troubleshoot</h2>
-        <p>Turn on Super Dimming, choose <strong>Full Screen</strong> in Preferences and switch off <strong>Auto</strong> in the menu bar. You can control the entire display with the slider without giving the app access to your screen.</p>
-        <aside>
-            <h3>Why is this permission needed?</h3>
-            <p>Window Level, Zone Level and Auto use screen brightness to choose what to dim. SuperDimmer analyzes screen content locally and does not save or transmit screen images. Read our <a href="/privacy.html">privacy policy</a>.</p>
-        </aside>
-        <h2>Still seeing the prompt?</h2>
-        <p><a href="mailto:hello@superdimmer.com">Contact support</a> with your macOS version, SuperDimmer version and the dimming mode you selected. A screenshot of your desktop is unnecessary.</p>
-        <div class="actions"><a class="button" href="/mac-dimming-modes.html">Compare dimming modes</a><a href="/#how-it-works">Setup guide</a></div>
+    <main class="wrap" id="main">
+        <header class="guide-intro">
+            <div>
+                <h1>SuperDimmer still asks for Screen Recording</h1>
+                <p class="lead">If you’ve already enabled access in macOS, reopen the SuperDimmer menu and select <strong>Check again</strong>. If the app still needs access, check which copy you’re running.</p>
+                <a class="text-link" href="#check-access">Check the installed copy <span aria-hidden="true">↓</span></a>
+            </div>
+            <dl class="access-states">
+                <div>
+                    <dt>Screen Recording needed</dt>
+                    <dd>Choose <strong>Open Settings</strong> to grant access, or <strong>Check again</strong> if you’ve already allowed it.</dd>
+                </div>
+                <div>
+                    <dt>Screen Recording available</dt>
+                    <dd>SuperDimmer can measure brightness. Check your <a href="/mac-dimming-modes">dimming mode</a> if a page still looks too bright.</dd>
+                </div>
+            </dl>
+        </header>
+        <div class="guide-body">
+            <nav class="guide-toc" aria-label="On this page">
+                <strong>On this page</strong>
+                <a href="#check-access">Check the installed copy</a>
+                <a href="#manual">Keep dimming without access</a>
+                <a href="#still-bright">Access is available but nothing dims</a>
+            </nav>
+            <article class="guide-content">
+                <section id="check-access">
+                    <h2>Check the installed copy</h2>
+                    <ol>
+                        <li>Open <strong>System Settings → Privacy &amp; Security</strong>. Select <strong>Screen &amp; System Audio Recording</strong> or <strong>Screen Recording</strong>, depending on your macOS version.</li>
+                        <li>Enable screen access for <strong>SuperDimmer</strong>. If it’s missing, use the add button to choose SuperDimmer in <strong>Applications</strong>.</li>
+                        <li>Return to SuperDimmer. Open <strong>Preferences → General → Permissions</strong> and look for <strong>Screen Recording available</strong>. If you still see <strong>Screen Recording needed</strong>, select <strong>Check again</strong>.</li>
+                        <li>If macOS asks you to quit and reopen, follow the prompt. If the check still fails, choose <strong>Quit</strong> in the menu bar and reopen the app from <strong>Applications</strong>. If you recently updated, check that you’re using the installed copy.</li>
+                    </ol>
+                    <p><a href="https://support.apple.com/guide/mac-help/mchld6aa7d23/mac">Apple’s guide to Screen Recording access</a></p>
+                </section>
+                <section id="manual">
+                    <h2>Keep dimming without access</h2>
+                    <p>Turn on <strong>Super Dimming</strong> and switch off <strong>Auto</strong> in the menu bar. Choose <strong>Full Screen</strong> in <strong>Preferences → SuperDimmer</strong>. Move the menu bar slider right to dim the display manually.</p>
+                    <aside>
+                        <h3>Why does SuperDimmer need this permission?</h3>
+                        <p>Window Level, Zone Level and Auto use screen brightness to choose what to dim. SuperDimmer analyzes screen content locally and does not save or transmit screen images. Read our <a href="/privacy">privacy policy</a>.</p>
+                    </aside>
+                </section>
+                <section id="still-bright">
+                    <h2>Access is available but nothing dims</h2>
+                    <p>Check that <strong>Super Dimming</strong> is on and the dim level is above zero. If the menu says <strong>Dimming paused until</strong>, select <strong>Resume</strong>. In Window Level or Zone Level, try lowering <strong>Brightness Threshold</strong> to include more content.</p>
+                    <p>If you still see a prompt, <a href="mailto:hello@superdimmer.com">contact support</a> with your macOS version, SuperDimmer version, dimming mode and the status shown under Permissions. A screenshot is unnecessary.</p>
+                </section>
+            </article>
+        </div>
+        <nav class="guide-related" aria-label="Related guides">
+            <a href="/dim-external-monitor-mac">Dim an external monitor <span aria-hidden="true">→</span></a>
+            <a href="/mac-screen-too-bright">Dim a Mac below minimum brightness <span aria-hidden="true">→</span></a>
+            <a href="/mac-dimming-modes">Compare Mac dimming modes <span aria-hidden="true">→</span></a>
+        </nav>
     </main>
-    <footer class="wrap">
+    <footer class="wrap guide-footer">
         <a class="brand" href="/">SuperDimmer</a>
         <nav aria-label="Resources">
-            <a href="/blog.html">Guides</a>
-            <a href="/privacy.html">Privacy</a>
+            <a href="/#download">Download for Mac</a>
+            <a href="/blog">Guides</a>
+            <a href="/privacy">Privacy</a>
             <a href="mailto:hello@superdimmer.com">Support</a>
         </nav>
     </footer>

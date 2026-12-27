@@ -5,7 +5,7 @@
   tiny macOS desktop — not a static mock. Visitors can drag/resize windows by
   the title bar, type in the document/IDE, close windows into desktop file
   icons, and drop those icons into a folder. SuperDimmer’s isolation proof
-  stays: ONLY the dim handle bar changes the bright-page veil. Clicking the
+  stays: only the mode controls and dim handle change the veil. Clicking the
   wallpaper or window body does not move windows or change dimming.
 
   Why a dedicated file: the hero used to be a clip-path slider plus an app-name
@@ -29,7 +29,10 @@
     const dimHandle = document.getElementById('heroDimHandle');
     const brightPage = document.getElementById('heroPdfPage');
     const dimVeil = document.getElementById('heroPdfDim');
-    let zCounter = 20;
+    const docWindow = brightPage.closest('.hc-window');
+    const targets = { screen: desktop, window: docWindow, zone: brightPage };
+    const hints = { screen: 'Whole display', window: 'Bright window', zone: 'White page only' };
+    let target = brightPage;
     let dimDragging = false;
     /*
       Folder inventory: file ids that live inside the folder instead of on the
@@ -40,8 +43,10 @@
     const windows = Array.from(desktop.querySelectorAll('.hc-window[data-window-id]'));
 
     function bringToFront(win) {
-        zCounter += 1;
-        win.style.zIndex = String(zCounter);
+        // Keep windows below the menu, comparison veil and handle after repeated clicks.
+        windows.filter(w => w !== win).sort((a,b) => a.style.zIndex - b.style.zIndex)
+            .forEach((w,i) => { w.style.zIndex = String(20 + i); });
+        win.style.zIndex = String(20 + windows.length);
         windows.forEach((w) => w.classList.toggle('is-focused', w === win));
         const app = win.getAttribute('data-app-name') || 'Finder';
         if (menubarApp) menubarApp.textContent = app;
@@ -99,45 +104,58 @@
         });
     }
 
-    /* ---------- Dim handle: ONLY the bar changes the veil ---------- */
+    // Measure the split relative to the selected surface, including at the edges.
     function applyDimFromClientX(clientX) {
-        if (!dimHandle || !brightPage || !dimVeil) return;
-        const stageRect = desktopRect();
-        const pageRect = brightPage.getBoundingClientRect();
-        if (pageRect.width < 4) return;
-
-        let pct = ((clientX - stageRect.left) / stageRect.width) * 100;
-        pct = Math.max(4, Math.min(96, pct));
-        dimHandle.style.left = pct + '%';
-
-        const handleX = stageRect.left + (pct / 100) * stageRect.width;
-        let leftClipPct = ((handleX - pageRect.left) / pageRect.width) * 100;
-        leftClipPct = Math.max(0, Math.min(100, leftClipPct));
-        dimVeil.style.clipPath = 'inset(0 0 0 ' + leftClipPct + '%)';
-        dimHandle.setAttribute('aria-valuenow', String(Math.round(100 - leftClipPct)));
+        const surface = target.getBoundingClientRect();
+        if (!surface.width) return;
+        const before = Math.max(0, Math.min(100, 100 * (clientX - surface.left) / surface.width));
+        const x = surface.left - desktopRect().left + surface.width * before / 100;
+        dimHandle.style.left = 'clamp(16px, ' + x + 'px, 100% - 16px)';
+        dimVeil.style.clipPath = 'inset(0 0 0 ' + before + '%)';
+        dimHandle.setAttribute('aria-valuenow', Math.round(before));
+        dimHandle.setAttribute('aria-valuetext', Math.round(100 - before) + '% dimmed');
     }
 
-    function syncDimFromHandle() {
-        if (!dimHandle) return;
-        const stageRect = desktopRect();
-        const pct = parseFloat(dimHandle.style.left) || 55;
-        applyDimFromClientX(stageRect.left + (pct / 100) * stageRect.width);
+    function syncDimFromHandle(value = Number(dimHandle.getAttribute('aria-valuenow'))) {
+        const surface = target.getBoundingClientRect();
+        applyDimFromClientX(surface.left + surface.width * value / 100);
     }
 
     function wireDimHandle() {
-        if (!dimHandle) return;
+        const modes = document.querySelector('.preview-modes');
+        function selectTarget(mode) {
+            target = targets[mode];
+            if (target !== desktop) openWindowForFile(docWindow.dataset.fileId);
+            dimHandle.hidden = false;
+            target.appendChild(dimVeil);
+            document.getElementById('modeHint').textContent = hints[mode];
+            syncDimFromHandle(50);
+        }
+        modes.hidden = false;
+        selectTarget(modes.querySelector('input:checked').value);
+        modes.addEventListener('change', event => selectTarget(event.target.value));
+        document.getElementById('resetPreview').addEventListener('click', () => {
+            windows.forEach(win => win.classList.remove('is-zoomed'));
+            folderWindow.classList.add('is-closed');
+            openWindowForFile('coordinator');
+            initWindowGeometry();
+            modes.querySelector('[value="zone"]').checked = true;
+            selectTarget('zone');
+        });
+        // A parked document has no area to compare. Reset brings it back even on phones.
+        new MutationObserver(() => {
+            dimHandle.hidden = target !== desktop && docWindow.classList.contains('is-closed');
+        }).observe(docWindow, {attributes: true, attributeFilter: ['class']});
         dimHandle.addEventListener('keydown', event => {
             const current = Number(dimHandle.getAttribute('aria-valuenow'));
             const values = {
-                ArrowLeft: current + 5, ArrowUp: current + 5,
-                ArrowRight: current - 5, ArrowDown: current - 5,
+                ArrowLeft: current - 5, ArrowUp: current + 5,
+                ArrowRight: current + 5, ArrowDown: current - 5,
                 Home: 0, End: 100
             };
             if (!(event.key in values)) return;
             event.preventDefault();
-            const next = Math.min(100, Math.max(0, values[event.key]));
-            const page = brightPage.getBoundingClientRect();
-            applyDimFromClientX(page.right - page.width * next / 100);
+            syncDimFromHandle(values[event.key]);
         });
         dimHandle.addEventListener('pointerdown', (e) => {
             e.preventDefault();
@@ -632,14 +650,13 @@
 
     /* ---------- Boot ---------- */
     windows.forEach(wireWindowChrome);
-    wireDimHandle();
     wireFolder();
     wireTypingPause();
     initWindowGeometry();
+    wireDimHandle();
     bringToFront(windows.find((w) => w.getAttribute('data-window-id') === 'doc') || windows[0]);
     requestAnimationFrame(() => {
-        const page = brightPage.getBoundingClientRect();
-        applyDimFromClientX(page.left + page.width / 2);
+        syncDimFromHandle(50);
         startAppCycle();
     });
     window.addEventListener('resize', () => {

@@ -320,3 +320,63 @@
     .hero-compare .hc-pdf-table { display: none; }
     .hero-compare .hc-handle::after { width: 34px; height: 34px; font-size: 13px; }
 }
+
+.preview-modes:not([hidden]) {
+    display: flex;
+    margin: 0 auto 16px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 4px;
+    width: fit-content;
+    min-width: 0;
+}
+.preview-modes legend, .preview-modes input {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+}
+.preview-modes label {
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 10px clamp(11px, 1.6vw, 28px);
+    color: var(--text-muted);
+    font: 600 .9rem/1.4 var(--font-body);
+}
+.preview-modes label:has(:checked) { color: var(--accent); background: #403328; }
+.preview-modes label:has(:focus-visible) { outline: 2px solid var(--accent); }
+.hero-compare .hc-desktop > .hc-pdf-dim { z-index: 90; }
+.hero-compare .hc-pdf > .hc-pdf-dim { z-index: 12; }
+.hero-compare .hc-handle { top: 0; }
+.hero-compare .hc-handle::before { background: var(--accent); opacity: .7; }
+.hero-compare .hc-wallpaper {
+    background:
+        radial-gradient(ellipse at 18% 125%, #131933 30%, transparent 55%),
+        radial-gradient(ellipse at 85% -65%, #212642 52%, transparent 52.3%),
+        linear-gradient(156deg, #433e67 10%, #b36e67 49%, #ffc878 55%, #743d55 56%, #191931 85%);
+}
+.demo-controls { gap: 6px; margin-top: 8px; }
+.demo-controls #modeHint { margin-right: auto; color: var(--accent); }
+.reading {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+    border-top: var(--border-subtle);
+    padding-block: clamp(40px, 6vw, 84px);
+}
+.reading a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: var(--border-subtle);
+    text-decoration: none;
+}
+.reading a::after { content: '↗'; color: var(--accent); }
+.reading a:first-child { padding-top: 4px; }
+@media (max-width: 900px) { .reading { grid-template-columns: 1fr; } }
+@media (max-width: 390px) {
+    .preview-modes label, .demo-controls { font-size: .8rem; }
+    .demo-controls button { padding-inline: 3px; }
+}
